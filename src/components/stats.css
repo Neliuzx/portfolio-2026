@@ -1,0 +1,164 @@
+.stats-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+}
+
+.stats-dialog[open] {
+  animation: stats-in 0.25s ease;
+}
+
+.stats-dialog::backdrop {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.stats-dialog[open]::backdrop {
+  animation: stats-backdrop-in 0.25s ease;
+}
+
+.stats-dialog.stats-dialog-closing {
+  animation: stats-out 0.2s ease forwards;
+}
+
+.stats-dialog.stats-dialog-closing::backdrop {
+  animation: stats-backdrop-out 0.2s ease forwards;
+}
+
+@keyframes stats-out {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@keyframes stats-backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes stats-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@keyframes stats-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.stats-dialog-inner {
+  padding: 28px;
+}
+
+.stats-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.stats-dialog h2 {
+  margin: 0;
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.stats-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  background: var(--color-bg-alt);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color var(--transition);
+  transition: all 0.2s ease-in-out;
+}
+
+.stats-close:hover {
+  color: var(--color-text);
+}
+
+.stats-total {
+  margin: 0 0 24px;
+  font-size: var(--font-size-h1);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.stats-total span {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--font-size-small);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+
+.stats-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--color-bg-alt);
+  transition: background var(--transition);
+}
+
+.stat:hover {
+  background: var(--color-border);
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.stat-network {
+  margin-top: 10px;
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-dialog[open],
+  .stats-dialog[open]::backdrop {
+    animation: none;
+  }
+}

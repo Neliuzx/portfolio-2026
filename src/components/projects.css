@@ -1,0 +1,119 @@
+.projects {
+  padding: 48px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.projects h2 {
+  margin: 0 0 24px;
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.projects-status {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.projects-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin: 0 -12px;
+  padding: 14px 12px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--transition);
+}
+
+.project:hover {
+  background: var(--color-bg-alt);
+}
+
+.project-main {
+  min-width: 0;
+}
+
+.project-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 2px;
+  padding-top: 2px;
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.project-featured {
+  margin: 0 -12px 8px;
+  padding: 16px 12px;
+  background: var(--color-bg-alt);
+  border-radius: 10px;
+}
+
+.project-featured .project {
+  margin: 0;
+  padding: 0;
+}
+
+.project-featured .project:hover {
+  background: transparent;
+}
+
+.project-featured:has(.project:hover) {
+  background: var(--color-border);
+}
+
+.project-featured .project-side span {
+  color: var(--color-text);
+}
+
+.project-meta {
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+}
+
+.project h3 {
+  margin: 4px 0 6px;
+  font-size: var(--font-size-title);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.project p {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.projects-more {
+  display: block;
+  margin: 24px auto 0;
+  padding: 8px 18px;
+  font: inherit;
+  font-size: var(--font-size-small);
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 980px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.projects-more:hover {
+  background: var(--color-bg-alt);
+}

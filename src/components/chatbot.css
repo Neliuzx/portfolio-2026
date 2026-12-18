@@ -1,0 +1,50 @@
+.chatbot {
+  padding: 48px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.chatbot h2 {
+  margin: 0 0 24px;
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.chatbot-orb-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto 20px;
+  overflow: hidden;
+}
+
+.chatbot-hint {
+  margin: -12px 0 0;
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.chatbot-orb-wrap:hover .chatbot-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: none) {
+  .chatbot-hint {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chatbot-hint {
+    transition: opacity 0.3s ease;
+  }
+}
